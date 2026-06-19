@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>にじいろステップ｜児童発達支援事業所</title>
+  <meta name="description" content="にじいろステップは、お子さまの小さな『できた』を一緒に見つける児童発達支援事業所です。">
+  <style>
+    :root{
+      --sky:#67cdf4; --sky-deep:#239ed8; --sky-pale:#eefaff;
+      --ink:#392f29; --muted:#716862; --cream:#fffaf0; --white:#fff;
+      --pink:#f05c93; --yellow:#f6cf46; --green:#77cb59; --orange:#f39a42;
+      --blue:#3d88e8; --purple:#8d70d6; --shadow:0 14px 35px rgba(67,126,158,.13);
+      --round:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:#fff;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.9;letter-spacing:.035em}
+    img,svg{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .container{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+    .section{padding:104px 0;position:relative}
+    .section-head{text-align:center;margin:0 auto 50px;max-width:720px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;color:#238ebc;font-weight:800;font-size:14px;letter-spacing:.12em}
+    .eyebrow:before,.eyebrow:after{content:"";width:24px;height:2px;border-radius:9px;background:#78d0ef}
+    h2{font-size:clamp(30px,4vw,44px);line-height:1.45;letter-spacing:.055em;margin:0 0 18px}
+    .lead{margin:0;color:var(--muted);font-size:16px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:58px;padding:0 28px;border-radius:999px;font-weight:800;transition:.2s;box-shadow:0 8px 20px rgba(33,124,164,.13)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--pink);color:#fff}
+    .btn-secondary{background:#fff;color:#238ebc;border:2px solid #8bd4ee}
+    .btn .arrow{font-size:18px}
+    .skip{position:fixed;left:12px;top:-80px;z-index:99;background:#fff;color:#256e91;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:800}.skip:focus{top:0}
+    :focus-visible{outline:4px solid rgba(38,143,188,.35);outline-offset:4px}
+
+    .top-message{min-height:36px;background:#fff3a9;color:#51442d;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 16px;position:relative;z-index:22}
+    .top-message:before,.top-message:after{content:"✦";color:#ef6d98;margin:0 12px}
+
+    /* header */
+    .header{height:86px;background:rgba(255,255,255,.96);position:sticky;top:0;z-index:20;border-bottom:1px solid #dff3fb;backdrop-filter:blur(12px)}
+    .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .logo{display:flex;align-items:center;gap:10px;min-width:225px}
+    .logo-mark{width:49px;height:42px;position:relative;overflow:hidden;border-radius:50% 50% 45% 45%}
+    .logo-mark i{position:absolute;left:4px;right:4px;border:5px solid;border-bottom:0;border-radius:50% 50% 0 0}
+    .logo-mark i:nth-child(1){height:34px;top:5px;color:#f26c97}
+    .logo-mark i:nth-child(2){height:27px;top:12px;left:10px;right:10px;color:#f7bd3b}
+    .logo-mark i:nth-child(3){height:20px;top:19px;left:16px;right:16px;color:#66c86c}
+    .logo-copy small{display:block;font-size:10px;line-height:1.2;letter-spacing:.12em}
+    .logo-copy strong{display:block;font-size:21px;line-height:1.25;letter-spacing:.06em;color:#326b98}
+    .nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700;white-space:nowrap}
+    .nav a:not(.header-cta):hover{color:#259aca}
+    .header-cta{background:var(--pink);color:#fff!important;padding:13px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(243,111,155,.25)}
+    .menu{display:none;border:0;background:transparent;color:#327da3;font-weight:800}
+    .mobile-menu{display:none}
+
+    /* hero */
+    .hero{min-height:690px;padding:62px 0 92px;background:linear-gradient(180deg,#e7f9ff 0%,#fbfeff 76%,#fff 100%);overflow:hidden;position:relative}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.78)}
+    .hero:before{width:390px;height:110px;top:70px;left:-120px;box-shadow:190px 36px 0 -20px rgba(255,255,255,.78)}
+    .hero:after{width:340px;height:90px;right:-80px;top:170px}
+    .hero-inner{display:grid;grid-template-columns:49% 51%;align-items:center;position:relative;z-index:2}
+    .hero-copy{padding:10px 0 20px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;background:#fff5a9;border:2px solid #fff;color:#4b4034;border-radius:999px;font-size:13px;font-weight:900;margin-bottom:24px;box-shadow:0 5px 0 rgba(55,125,154,.08);transform:rotate(-1deg)}
+    .hero h1{font-size:clamp(42px,5.4vw,68px);line-height:1.38;letter-spacing:.07em;margin:0 0 22px;color:#3e3b38}
+    .hero h1 .small{display:block;font-size:.46em;color:#2789b3;margin-bottom:8px}
+    .hero h1 .accent{color:var(--pink);position:relative}
+    .hero h1 .accent:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;background:#ffd95b;border-radius:50%;opacity:.72}
+    .hero-text{font-size:17px;color:#635e58;max-width:550px;margin:0 0 30px}
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .hero-note{margin:14px 0 0 4px;color:#766d69;font-size:12px}
+    .hero-note strong{color:#2e86ad}
+    .hero-visual{position:relative;height:520px;display:flex;align-items:center;justify-content:center;margin:0}
+    .hero-art-img{width:112%;max-width:none;height:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(66,126,151,.10));mix-blend-mode:multiply}
+    .sun{position:absolute;width:120px;height:120px;border-radius:50%;background:#fff2a4;right:28px;top:0;box-shadow:0 0 0 18px rgba(255,242,164,.25)}
+    .rainbow{position:absolute;width:360px;height:180px;border-radius:360px 360px 0 0;border:34px solid #ef77a1;border-bottom:0;right:76px;top:62px}
+    .rainbow:before,.rainbow:after{content:"";position:absolute;border-radius:300px 300px 0 0;border-bottom:0}
+    .rainbow:before{inset:0 14px;border:30px solid #f5c44d;border-bottom:0;transform:translateY(23px)}
+    .rainbow:after{inset:0 43px;border:28px solid #70c96c;border-bottom:0;transform:translateY(48px)}
+    .steps{position:absolute;left:30px;right:0;bottom:16px;height:350px}
+    .step{height:57px;border-radius:15px 15px 5px 5px;position:absolute;right:0;box-shadow:inset 0 8px 15px rgba(255,255,255,.3),0 7px 10px rgba(73,108,130,.08)}
+    .step:nth-child(1){width:85%;bottom:0;background:#f4699a}
+    .step:nth-child(2){width:72%;bottom:58px;background:#f39a46}
+    .step:nth-child(3){width:59%;bottom:116px;background:#f7c748}
+    .step:nth-child(4){width:47%;bottom:174px;background:#75c963}
+    .step:nth-child(5){width:35%;bottom:232px;background:#59bce5}
+    .step:nth-child(6){width:23%;bottom:290px;background:#7f78df}
+    .kid{position:absolute;z-index:5;width:100px;height:150px}
+    .kid .head{width:58px;height:58px;background:#ffd1b2;border-radius:50%;position:absolute;left:21px;top:0;border:3px solid #fff}
+    .kid .hair{position:absolute;width:50px;height:23px;background:#2765a9;border-radius:50% 50% 35% 35%;left:25px;top:1px}
+    .kid .body{position:absolute;width:59px;height:62px;border-radius:25px 25px 16px 16px;left:21px;top:53px;background:#3d9ce8;border:3px solid #fff}
+    .kid .leg{position:absolute;width:18px;height:45px;background:#2776c9;border-radius:10px;top:105px;border:3px solid #fff}
+    .kid .leg.left{left:27px;transform:rotate(10deg)} .kid .leg.right{right:26px;transform:rotate(-12deg)}
+    .kid:before,.kid:after{content:"";position:absolute;width:15px;height:50px;background:#ffd1b2;border:3px solid #fff;border-radius:10px;top:56px;z-index:-1}
+    .kid:before{left:9px;transform:rotate(32deg)} .kid:after{right:8px;transform:rotate(-43deg)}
+    .kid.one{right:94px;bottom:326px;transform:scale(.85)}
+    .kid.two{left:142px;bottom:83px;transform:scale(.9)}
+    .speech{position:absolute;background:#fff;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:800;box-shadow:var(--shadow);z-index:8}
+    .speech.s1{right:4px;top:195px;color:#65b44d}.speech.s2{left:24px;bottom:240px;color:#ee6c95}
+    .cloud{position:absolute;background:#fff;border-radius:999px;width:150px;height:52px;box-shadow:var(--shadow)}
+    .cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+    .cloud:before{width:70px;height:70px;left:28px;bottom:5px}.cloud:after{width:52px;height:52px;right:22px;bottom:3px}
+    .cloud.c1{right:-30px;bottom:48px}.cloud.c2{left:0;top:128px;transform:scale(.7)}
+    .confetti{position:absolute;z-index:4;width:10px;height:24px;border-radius:5px;background:var(--c);transform:rotate(var(--r))}.confetti.c01{--c:#f06a97;--r:28deg;left:5%;top:20%}.confetti.c02{--c:#75c963;--r:-16deg;left:14%;top:52%}.confetti.c03{--c:#f5c33f;--r:68deg;right:8%;top:42%}.confetti.c04{--c:#7975df;--r:14deg;right:22%;top:11%}.confetti.c05{--c:#58c9e9;--r:-58deg;right:2%;top:70%}
+    .hero-mini{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap}.hero-mini span{font-size:11px;font-weight:800;color:#5a6c72;display:flex;align-items:center;gap:6px}.hero-mini span:before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#7acb64;color:#fff;font-size:10px}
+
+    .trust-strip{position:relative;z-index:5;margin-top:-34px}.trust-inner{background:#fff;border-radius:24px;box-shadow:0 16px 38px rgba(44,124,159,.15);display:grid;grid-template-columns:repeat(4,1fr);padding:22px 12px;border:1px solid #dff3fa}.trust-item{text-align:center;padding:2px 16px;border-right:1px dashed #cce8f2}.trust-item:last-child{border-right:0}.trust-item b{display:block;font-size:14px;margin-bottom:2px}.trust-item span{display:block;font-size:11px;color:#7b736d}.trust-mark{width:33px;height:33px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;background:#eaf8fd;color:#258eb8;font-weight:900}
+
+    /* worries */
+    .worries{background:#fff}
+    .worry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .worry-card{padding:27px 20px 24px;text-align:center;border-radius:22px;background:var(--sky-pale);border:1px solid #d7f1fb;min-height:160px}
+    .worry-card:nth-child(2n){background:#fff8f3;border-color:#f8e5d8}
+    .worry-icon{width:54px;height:54px;border-radius:50%;background:#fff;margin:0 auto 14px;display:grid;place-items:center;font-size:25px;box-shadow:0 6px 15px rgba(50,137,174,.1)}
+    .worry-card p{margin:0;font-weight:700;line-height:1.65;font-size:14px}
+    .reassure{margin:32px auto 0;padding:25px 30px;max-width:850px;text-align:center;background:#fff8d9;border-radius:18px;color:#625b4e;font-weight:700}
+    .soft-link{display:inline-flex;align-items:center;gap:7px;margin-top:20px;color:#e75687;font-weight:900;font-size:14px;border-bottom:2px solid #f8b5cc}
+
+    /* about */
+    .about{background:linear-gradient(180deg,#fff 0,#fffaf0 100%)}
+    .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .photo-placeholder{min-height:430px;border-radius:42% 58% 50% 50% / 46% 42% 58% 54%;position:relative;background:linear-gradient(145deg,#b9e8f5,#fff0bb);overflow:hidden;box-shadow:var(--shadow)}
+    .photo-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .photo-placeholder:after{content:"子どもたちの活動風景";position:absolute;left:30px;bottom:26px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.87);font-size:12px;font-weight:800;color:#37819e}
+    .about-copy h2{text-align:left}
+    .about-copy p{color:#68625e;margin:0 0 20px}
+    .check-list{list-style:none;margin:27px 0 0;padding:0;display:grid;gap:12px}
+    .check-list li{display:flex;align-items:flex-start;gap:11px;font-weight:700}
+    .check-list li:before{content:"✓";display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;color:#fff;background:var(--green);font-size:13px}
+
+    /* values */
+    .values{background:#fffaf0}
+    .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .value-card{background:#fff;padding:36px 30px;border-radius:28px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+    .value-card:before{content:attr(data-no);position:absolute;right:16px;top:-24px;font-size:86px;font-weight:900;color:#edf8fb}
+    .value-icon{height:84px;display:grid;place-items:center;font-size:46px}
+    .value-card h3{font-size:21px;margin:10px 0 13px;position:relative}
+    .value-card p{margin:0;color:var(--muted);font-size:14px;text-align:left}
+
+    /* programs */
+    .programs{background:#eefaff;overflow:hidden}
+    .programs:before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:radial-gradient(circle at 15px 15px,#68c9e9 2px,transparent 2.5px),radial-gradient(circle at 55px 42px,#f27ba2 2px,transparent 2.5px);background-size:78px 68px;mask-image:linear-gradient(90deg,#000,transparent 25%,transparent 75%,#000)}
+    .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .program-card{background:#fff;border-radius:24px;padding:27px 25px;border-top:6px solid var(--c);box-shadow:0 10px 28px rgba(59,136,168,.09)}
+    .program-title{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+    .program-icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 17%,white);font-size:23px}
+    .program-card h3{font-size:18px;margin:0}
+    .program-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+    .center-action{text-align:center;margin-top:42px}
+
+    /* practical guide */
+    .quick-guide{background:#fff}.guide-board{background:#fffaf0;border:2px solid #fff0c4;border-radius:34px;padding:42px;box-shadow:0 12px 30px rgba(114,94,55,.07);position:relative}.guide-board:before{content:"ご利用の目安";position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-1deg);background:#f16b98;color:#fff;padding:5px 26px;border-radius:4px 4px 12px 12px;font-size:14px;font-weight:900;white-space:nowrap}.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.guide-cell{padding:20px 26px;border-right:1px dashed #dfcfaa}.guide-cell:nth-child(3n){border-right:0}.guide-cell:nth-child(n+4){border-top:1px dashed #dfcfaa}.guide-cell b{display:block;color:#2685ab;font-size:12px;margin-bottom:6px}.guide-cell strong{font-size:17px}.guide-cell p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}.guide-caption{text-align:center;margin:24px 0 0;font-size:13px;color:#685f57}.guide-caption strong{color:#df5686}
+
+    /* day */
+    .day-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:66px;align-items:center}
+    .day-photo{min-height:480px;border-radius:32px;background:linear-gradient(145deg,#fceab7,#c4eef7);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .day-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .day-photo .mini{position:absolute;left:24px;bottom:24px;padding:9px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.92);display:block;color:#4b8296;font-size:11px;font-weight:900;letter-spacing:.08em}
+    .timeline{display:grid;gap:0}
+    .time-row{display:grid;grid-template-columns:70px 28px 1fr;min-height:66px}
+    .time{font-size:14px;color:#248db9;font-weight:900;padding-top:4px}
+    .rail{position:relative}
+    .rail:before{content:"";position:absolute;width:3px;background:#bae5f5;top:20px;bottom:-20px;left:8px}
+    .time-row:last-child .rail:before{display:none}
+    .dot{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--sky-deep);left:0;top:4px}
+    .time-event strong{display:block;font-size:16px;margin-bottom:2px}.time-event span{font-size:13px;color:var(--muted)}
+
+    /* staff */
+    .staff{background:#fffaf0}
+    .staff-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;margin-bottom:34px;background:#fff;border-radius:32px;padding:16px;box-shadow:var(--shadow)}
+    .staff-team-photo{height:400px;border-radius:24px;overflow:hidden}.staff-team-photo img{width:100%;height:100%;object-fit:cover}
+    .staff-message{padding:24px 30px 24px 4px}.staff-message h3{font-size:25px;line-height:1.55;margin:0 0 14px}.staff-message p{font-size:14px;color:var(--muted);margin:0 0 20px}.staff-licenses{display:flex;gap:8px;flex-wrap:wrap}.staff-licenses span{background:#eefaff;color:#237fa7;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:900}
+    .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .staff-card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+    .staff-photo{height:230px;background:linear-gradient(145deg,#cfedf6,#fff0c8);display:grid;place-items:center;color:#70a8b9;font-weight:900;letter-spacing:.15em}
+    .staff-info{padding:24px 25px 28px}
+    .staff-role{display:inline-block;border-radius:999px;background:#e9f8fd;color:#238cb6;padding:4px 12px;font-size:11px;font-weight:900}
+    .staff-info h3{margin:10px 0 7px;font-size:20px}.staff-info p{margin:0;font-size:13px;color:var(--muted)}
+
+    /* flow */
+    .flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:30px;counter-reset:flow}
+    .flow-item{position:relative;text-align:center}
+    .flow-item:not(:last-child):after{content:"→";position:absolute;right:-24px;top:54px;color:#8ccde7;font-size:23px;font-weight:900}
+    .flow-icon{width:98px;height:98px;border-radius:50%;background:#effaff;margin:0 auto 18px;display:grid;place-items:center;font-size:37px;border:1px solid #d6eff8;position:relative}
+    .flow-icon:after{counter-increment:flow;content:"0" counter(flow);position:absolute;left:-6px;top:-6px;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+    .flow-item h3{font-size:16px;margin:0 0 8px}.flow-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+    .flow-note{text-align:center;margin:38px auto 0;background:#fff8da;padding:18px;border-radius:15px;max-width:760px;font-size:14px;font-weight:700}
+
+    /* voices */
+    .voices{background:#eefaff;overflow:hidden}.voices:before{content:"“";position:absolute;left:5%;top:20px;font-family:serif;font-size:220px;line-height:1;color:rgba(83,184,220,.10)}
+    .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}.voice-card{background:#fff;border-radius:26px;padding:30px 28px;box-shadow:0 10px 30px rgba(49,121,151,.09);border-top:5px solid var(--voice)}.voice-meta{display:flex;align-items:center;gap:12px;margin-bottom:17px}.voice-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--voice) 18%,white);font-size:23px}.voice-meta b{display:block;font-size:14px}.voice-meta span{font-size:11px;color:var(--muted)}.voice-card blockquote{margin:0;font-size:14px;line-height:1.9;color:#5e5650}.voice-card blockquote strong{color:#e15d89}.voice-note{text-align:center;margin:24px 0 0;color:#77706b;font-size:11px}
+
+    /* visit */
+    .visit{background:linear-gradient(155deg,#62c5ef,#8bd7f2);color:#fff;overflow:hidden}
+    .visit:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09);right:-90px;top:-160px}
+    .visit-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center;position:relative}
+    .visit h2{margin-bottom:20px}.visit p{color:#f7fdff}
+    .visit-points{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 30px}
+    .visit-point{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);font-size:13px;font-weight:800}
+    .visit .btn-primary{background:#fff;color:#e75587}
+    .visit-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.visit-actions .btn{padding-inline:18px}.line-btn{background:#54c96b;color:#fff;box-shadow:0 8px 20px rgba(47,141,68,.2)}.visit-contact-note{font-size:11px!important;margin:12px 0 0!important;opacity:.9}
+    .visit-side{display:grid;gap:16px}.visit-photo{height:255px;border:8px solid rgba(255,255,255,.84);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(23,102,138,.18);transform:rotate(1deg)}.visit-photo img{width:100%;height:100%;object-fit:cover}
+    .visit-card{background:#fff;color:var(--ink);border-radius:28px;padding:26px 32px;box-shadow:0 18px 50px rgba(23,102,138,.19)}
+    .visit-card h3{font-size:19px;margin:0 0 22px;text-align:center}
+    .visit-step{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px dashed #d7e8ee;font-size:13px;font-weight:700}
+    .visit-step:last-child{border-bottom:0}.visit-step b{width:30px;height:30px;border-radius:50%;background:#e9f8fd;color:#238dbb;display:grid;place-items:center;font-size:11px}
+
+    /* faq access */
+    .faq{background:#fff}
+    .faq-list{max-width:840px;margin:0 auto;display:grid;gap:13px}
+    details{background:#f7fcfe;border:1px solid #d9eff7;border-radius:16px;padding:0 24px}
+    summary{cursor:pointer;list-style:none;font-weight:800;padding:19px 34px 19px 38px;position:relative}
+    summary::-webkit-details-marker{display:none}
+    summary:before{content:"Q";position:absolute;left:0;color:#2998c5;font-size:19px}
+    summary:after{content:"＋";position:absolute;right:0;color:#51b8df}
+    details[open] summary:after{content:"−"}
+    details p{margin:0 0 20px 38px;color:var(--muted);font-size:14px}
+    .access{background:#fffaf0}
+    .access-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:stretch}
+    .map{min-height:390px;border-radius:28px;background:#dceef0;position:relative;overflow:hidden}
+    .map:before{content:"MAP";position:absolute;inset:0;display:grid;place-items:center;color:#83a9aa;font-weight:900;letter-spacing:.2em;font-size:25px;background:linear-gradient(30deg,transparent 46%,#f7ffff 47% 52%,transparent 53%),linear-gradient(120deg,transparent 45%,#fff 46% 52%,transparent 53%)}
+    .pin{position:absolute;left:55%;top:42%;width:36px;height:36px;border-radius:50% 50% 50% 0;background:var(--pink);transform:rotate(-45deg);box-shadow:0 6px 14px rgba(120,65,80,.2)}
+    .access-info{background:#fff;border-radius:28px;padding:36px 40px;box-shadow:var(--shadow)}
+    .access-info h3{font-size:23px;margin:0 0 22px;color:#2e7597}
+    .info-row{display:grid;grid-template-columns:88px 1fr;padding:13px 0;border-bottom:1px dashed #e6ddd0;font-size:13px}
+    .info-row dt{font-weight:900}.info-row dd{margin:0;color:#66605b}
+
+    /* final */
+    .final-cta{padding:88px 0;text-align:center;background:linear-gradient(180deg,#eefaff,#fff);position:relative;overflow:hidden}
+    .final-cta h2{font-size:clamp(28px,4vw,42px)}
+    .final-cta p{color:var(--muted);margin:0 auto 28px;max-width:690px}
+    .final-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+    .final-tags{margin-top:19px;font-size:12px;color:#6f6965;font-weight:700}
+    .contact-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:920px;margin:32px auto 0}.contact-choice{background:#fff;border-radius:22px;padding:24px 20px;box-shadow:var(--shadow);border:1px solid #e4f2f7;text-align:center}.contact-choice .contact-icon{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:#eaf8fd;color:#258bb5;font-size:20px;font-weight:900}.contact-choice:nth-child(2) .contact-icon{background:#eaf9ec;color:#42ad59;font-size:10px}.contact-choice:nth-child(3) .contact-icon{background:#fff0f5;color:#e65e8c}.contact-choice b{display:block;font-size:15px}.contact-choice span{display:block;font-size:11px;color:var(--muted);margin:3px 0 12px}.contact-choice a{font-size:12px;font-weight:900;color:#2788ae;border-bottom:2px solid #b7e6f6}
+    footer{background:#317b9f;color:#fff;padding:48px 0 24px}
+    .footer-top{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:start}
+    .footer-logo .logo-copy strong,.footer-logo .logo-copy small{color:#fff}
+    .footer-logo .logo-mark{background:#fff}
+    .footer-text{margin:18px 0 0;color:#dceff7;font-size:12px}
+    .footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px}
+    .copyright{border-top:1px solid rgba(255,255,255,.18);margin-top:35px;padding-top:20px;text-align:center;font-size:10px;color:#cbe5ef}
+    .mobile-fixed{display:none}
+
+    @media(max-width:960px){
+      .nav{display:none}.menu{display:block}.header{height:72px}.logo{min-width:0}.logo-mark{width:42px;height:38px}.logo-copy strong{font-size:18px}
+      .mobile-menu.open{display:grid;position:fixed;z-index:19;left:0;right:0;top:108px;background:#fff;padding:20px 24px 26px;box-shadow:0 18px 30px rgba(49,112,140,.15);grid-template-columns:repeat(2,1fr);gap:12px}.mobile-menu a{padding:12px;border-radius:12px;background:#f1faff;color:#356d87;font-size:13px;font-weight:800}.mobile-menu a:last-child{grid-column:1/-1;text-align:center;background:#f05c93;color:#fff}
+      .section{padding:78px 0}.hero{padding:48px 0 75px}.hero-inner{grid-template-columns:1fr}.hero-copy{text-align:center;position:relative;z-index:4}.hero-text{margin-inline:auto}.hero-actions{justify-content:center}
+      .hero-visual{height:auto;max-width:720px;width:100%;margin:24px auto 0}.hero-art-img{width:100%}.worry-grid{grid-template-columns:repeat(2,1fr)}.trust-inner{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(n+3){border-top:1px dashed #cce8f2;padding-top:16px;margin-top:12px}
+      .about-layout,.day-layout,.visit-layout,.access-layout,.staff-feature{grid-template-columns:1fr}.about-layout{gap:38px}.about-copy{order:-1}.about-copy h2{text-align:center}.staff-message{padding:10px 20px 25px}
+      .value-grid,.program-grid,.staff-grid,.voice-grid{grid-template-columns:repeat(2,1fr)}.value-card:last-child,.staff-card:last-child,.voice-card:last-child{grid-column:1/-1;max-width:420px;justify-self:center}
+      .flow-grid{grid-template-columns:repeat(3,1fr)}.flow-item:nth-child(3):after{display:none}.flow-item:nth-child(n+4){margin-top:25px}
+      .visit-card{max-width:620px}.footer-top{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,1fr)}.guide-cell{border-right:1px dashed #dfcfaa!important;border-top:1px dashed #dfcfaa}.guide-cell:nth-child(2n){border-right:0!important}.guide-cell:nth-child(-n+2){border-top:0}.contact-choices{grid-template-columns:1fr}
+    }
+
+    @media(max-width:620px){
+      body{line-height:1.8;padding-bottom:68px}.container{width:min(100% - 34px,1120px)}.section{padding:66px 0}.section-head{margin-bottom:34px}.eyebrow{font-size:11px}h2{font-size:27px}.lead{font-size:14px}
+      .top-message{min-height:42px;font-size:10px;line-height:1.5}.top-message:before,.top-message:after{margin:0 6px}.header{position:relative}.header-inner{width:calc(100% - 28px)}.logo-copy small{font-size:8px}.menu{font-size:12px}.mobile-menu.open{top:114px}
+      .hero{padding:34px 0 70px;min-height:0}.hero-copy{display:contents}.hero-badge{font-size:11px;margin-bottom:17px;order:1;justify-self:center}.hero h1{font-size:38px;letter-spacing:.045em;order:2;text-align:center}.hero-visual{order:3}.hero-text{font-size:14px;text-align:left;order:4}.hero-actions{display:grid;order:5;width:100%}.hero-actions .btn{width:100%}.btn{min-height:54px;font-size:14px}.hero-note{text-align:center;order:6}.hero-mini{justify-content:center;gap:8px 14px;order:7}.trust-strip{margin-top:-28px}.trust-inner{padding:16px 8px}.trust-item{padding:2px 7px}.trust-item b{font-size:11px}.trust-item span{font-size:9px}.trust-mark{width:28px;height:28px;font-size:11px}
+      .hero-visual{height:auto;margin-top:25px}.hero-art-img{width:112%;margin-left:-6%}.sun{width:76px;height:76px;right:4px}.rainbow{width:250px;height:125px;right:34px;border-width:24px}.rainbow:before{border-width:21px;transform:translateY(16px)}.rainbow:after{border-width:18px;transform:translateY(35px);inset:0 30px}
+      .steps{height:260px;left:4px}.step{height:43px}.step:nth-child(2){bottom:43px}.step:nth-child(3){bottom:86px}.step:nth-child(4){bottom:129px}.step:nth-child(5){bottom:172px}.step:nth-child(6){bottom:215px}.kid{transform-origin:bottom}.kid.one{right:34px;bottom:240px;transform:scale(.6)}.kid.two{left:76px;bottom:43px;transform:scale(.63)}.speech{font-size:11px;padding:6px 12px}.speech.s1{right:0;top:142px}.speech.s2{left:0;bottom:182px}.cloud.c1{display:none}.cloud.c2{left:-40px;top:70px}
+      .worry-grid{gap:11px}.worry-card{padding:19px 12px;min-height:140px}.worry-card p{font-size:12px}.worry-icon{width:44px;height:44px;font-size:20px}.reassure{font-size:13px;padding:20px 17px}
+      .about-layout{gap:32px}.photo-placeholder{min-height:290px}.about-copy p{font-size:14px}.check-list li{font-size:13px}
+      .value-grid,.program-grid,.staff-grid,.voice-grid{grid-template-columns:1fr}.value-card:last-child,.staff-card:last-child,.voice-card:last-child{grid-column:auto;max-width:none}.value-card{text-align:left;padding:28px 25px}.value-icon{height:auto;display:inline;font-size:35px}.value-card h3{display:inline;margin-left:10px}.program-card{padding:24px 20px}.staff-team-photo{height:270px}.staff-feature{padding:10px}.staff-message{padding:12px 15px 20px}.staff-message h3{font-size:21px}
+      .day-layout{gap:34px}.day-photo{min-height:290px}.time-row{grid-template-columns:62px 25px 1fr;min-height:72px}.time-event span{font-size:12px}
+      .staff-photo{height:190px}.guide-board{padding:36px 18px 22px}.guide-grid{grid-template-columns:1fr}.guide-cell,.guide-cell:nth-child(2n){border-right:0!important;border-top:1px dashed #dfcfaa!important;padding:15px 6px}.guide-cell:first-child{border-top:0!important}.guide-caption{font-size:11px}.flow-grid{grid-template-columns:1fr;gap:26px}.flow-item{display:grid;grid-template-columns:80px 1fr;text-align:left;column-gap:18px;align-items:center}.flow-item:not(:last-child):after{content:"↓";right:auto;left:33px;top:auto;bottom:-28px}.flow-icon{width:76px;height:76px;margin:0;grid-row:1/3;font-size:29px}.flow-item:nth-child(3):after{display:block}.flow-item:nth-child(n+4){margin-top:0}.flow-item h3{align-self:end}.flow-item p{align-self:start}.flow-note{font-size:12px}
+      .visit-layout{gap:35px}.visit p{font-size:14px}.visit-points{gap:8px}.visit-point{font-size:11px}.visit-card{padding:24px 20px}.visit-step{font-size:12px}.visit-actions{grid-template-columns:1fr}
+      details{padding:0 15px}summary{padding:17px 28px 17px 32px;font-size:13px}details p{margin-left:32px;font-size:12px}.map{min-height:270px}.access-info{padding:28px 23px}.info-row{grid-template-columns:76px 1fr;font-size:12px}
+      .final-cta{padding:70px 0}.final-actions{display:grid}.final-tags{line-height:1.8}.footer-top{gap:30px}.footer-links{grid-template-columns:repeat(2,1fr)}
+      .mobile-fixed{display:grid;grid-template-columns:1fr 1.3fr;position:fixed;z-index:50;left:0;right:0;bottom:0;height:68px;background:#fff;box-shadow:0 -8px 24px rgba(44,103,132,.17)}
+      .mobile-fixed a{display:grid;place-items:center;font-size:13px;font-weight:900}.mobile-fixed a:first-child{color:#287ca4}.mobile-fixed a:last-child{background:var(--pink);color:#fff}
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="top-message">ちょっと気になる。そんな漠然としたご相談もお待ちしています</div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="にじいろステップ トップ">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="logo-copy"><small>児童発達支援事業所</small><strong>にじいろステップ</strong></span>
+      </a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a href="#about">私たちについて</a><a href="#programs">支援内容</a><a href="#day">一日の流れ</a><a href="#staff">スタッフ</a><a href="#guide">ご利用案内</a><a href="#faq">よくある質問</a><a class="header-cta" href="#visit">見学・相談予約</a>
+      </nav>
+      <button class="menu" aria-label="メニュー" aria-controls="mobile-menu" aria-expanded="false">MENU ☰</button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="スマートフォンメニュー"><a href="#about">私たちについて</a><a href="#programs">支援内容</a><a href="#day">一日の流れ</a><a href="#staff">スタッフ</a><a href="#guide">ご利用案内</a><a href="#faq">よくある質問</a><a href="#visit">見学・相談予約</a></nav>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge">☀ 2〜6歳の未就学児のお子さまへ</span>
+          <h1><span class="small">はじめの一歩を、いっしょに。</span>小さな「<span class="accent">できた</span>」、<br>みつけよう。</h1>
+          <p class="hero-text">にじいろステップは、お子さま一人ひとりの「やってみたい」を大切にする児童発達支援事業所です。遊びや人との関わりを通して、その子らしい一歩を一緒に育みます。</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#visit">見学を予約する <span class="arrow">›</span></a><a class="btn btn-secondary" href="#contact">LINEで相談する</a></div>
+          <p class="hero-note"><strong>見学無料</strong>／見学後、すぐに利用を決める必要はありません。</p>
+          <div class="hero-mini"><span>診断なしでも相談OK</span><span>保護者のみでも見学OK</span></div>
+        </div>
+        <figure class="hero-visual"><img class="hero-art-img" src="assets/hero-illustration-v2.jpg" alt="虹色の階段で小さなできたを重ねる4人の子どもたち。「たのしい」「やってみたい」「これなぁに」の吹き出し"></figure>
+      </div>
+    </section>
+
+    <aside class="trust-strip" aria-label="相談と見学について"><div class="container trust-inner">
+      <div class="trust-item"><div class="trust-mark">✓</div><b>診断がなくても大丈夫</b><span>気になる段階から相談できます</span></div>
+      <div class="trust-item"><div class="trust-mark">○</div><b>見学だけでも大丈夫</b><span>無理な勧誘はありません</span></div>
+      <div class="trust-item"><div class="trust-mark">?</div><b>受給者証がなくても安心</b><span>手続きからご案内します</span></div>
+      <div class="trust-item"><div class="trust-mark">♧</div><b>専門スタッフがサポート</b><span>保育士・言語聴覚士・作業療法士</span></div>
+    </div></aside>
+
+    <section class="section worries">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">お子さまのこと</p><h2>こんなこと、<br>気になっていませんか？</h2><p class="lead">小さな気がかりも、ご家族にとっては大切なサインです。</p></div>
+        <div class="worry-grid">
+          <div class="worry-card"><div class="worry-icon">💬</div><p>ことばがゆっくりな<br>気がする</p></div>
+          <div class="worry-card"><div class="worry-icon">👫</div><p>お友だちとの関わりが<br>少し苦手</p></div>
+          <div class="worry-card"><div class="worry-icon">🌱</div><p>集団で過ごすことが<br>難しそう</p></div>
+          <div class="worry-card"><div class="worry-icon">☁️</div><p>気持ちの切り替えに<br>時間がかかる</p></div>
+        </div>
+        <p class="reassure">「こんなことで相談してもいいのかな？」という段階でも大丈夫。<br>診断の有無にかかわらず、まずは今感じていることをお聞かせください。<br><a class="soft-link" href="#contact">LINEなら、気になることを短い文章で相談できます ›</a></p>
+      </div>
+    </section>
+
+    <section class="section quick-guide"><div class="container"><div class="section-head"><p class="eyebrow">INFORMATION</p><h2>ご利用について、<br>まず知っておきたいこと</h2><p class="lead">制度のことが分からなくても大丈夫。見学時に分かりやすくご説明します。</p></div>
+      <div class="guide-board"><div class="guide-grid">
+        <div class="guide-cell"><b>対象年齢</b><strong>2〜6歳の未就学児</strong><p>対象になるか迷う場合もご相談ください。</p></div>
+        <div class="guide-cell"><b>開所日</b><strong>月曜〜金曜</strong><p>祝日・年末年始を除きます。</p></div>
+        <div class="guide-cell"><b>支援時間</b><strong>9:30〜13:15</strong><p>利用時間は個別にご相談します。</p></div>
+        <div class="guide-cell"><b>利用料金</b><strong>制度に基づく自己負担</strong><p>世帯ごとの負担上限があります。</p></div>
+        <div class="guide-cell"><b>送迎</b><strong>対象地域内で対応</strong><p>範囲や時間はお問い合わせください。</p></div>
+        <div class="guide-cell"><b>受給者証</b><strong>なくても相談できます</strong><p>申請方法と相談先をご案内します。</p></div>
+      </div><p class="guide-caption">空き状況は変動します。<strong>見学予約時に最新状況をご案内します。</strong></p></div>
+    </div></section>
+
+    <section class="section about" id="about">
+      <div class="container about-layout">
+        <figure class="photo-placeholder"><img src="assets/activity-group.jpg" alt="積み木遊びを楽しむ子どもたちと支援スタッフ" loading="lazy"></figure>
+        <div class="about-copy"><p class="eyebrow">ABOUT US</p><h2>一人ひとりの色と歩幅を、<br>大切に。</h2><p>子どもたちの成長のしかたは、一人ひとり違います。にじいろステップでは、できないことだけを見るのではなく、その子が好きなこと、得意なこと、興味を持っていることから支援を考えます。</p><p>小さな変化をお子さま、ご家族、スタッフで喜びながら、その子らしい一歩を一緒に見つけていきます。</p>
+          <ul class="check-list"><li>2〜6歳の未就学のお子さまが対象です</li><li>一人ひとりに合わせた個別支援計画をつくります</li><li>ご家族の気持ちにも寄り添います</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values">
+      <div class="container"><div class="section-head"><p class="eyebrow">OUR VALUES</p><h2>にじいろステップが<br>大切にしていること</h2></div>
+        <div class="value-grid">
+          <article class="value-card" data-no="1"><div class="value-icon">🐢</div><h3>その子のペースで</h3><p>無理に周りへ合わせるのではなく、一人ひとりの興味や発達、気持ちに合わせて関わります。</p></article>
+          <article class="value-card" data-no="2"><div class="value-icon">🧩</div><h3>遊びの中から</h3><p>「楽しい」「やってみたい」と感じる遊びを通して、できた喜びと成長のきっかけをつくります。</p></article>
+          <article class="value-card" data-no="3"><div class="value-icon">🤝</div><h3>ご家族と一緒に</h3><p>小さな変化を共有し、ご家庭での困りごとや子育ての悩みも一緒に考えます。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs">
+      <div class="container"><div class="section-head"><p class="eyebrow">PROGRAM</p><h2>「やってみたい」が広がる、<br>6つの支援</h2><p class="lead">個別活動と小集団活動を組み合わせながら、一人ひとりに合った経験を重ねます。</p></div>
+        <div class="program-grid">
+          <article class="program-card" style="--c:#f36f9b"><div class="program-title"><span class="program-icon">💬</span><h3>ことば・コミュニケーション</h3></div><p>遊びや絵カードを通して、自分の気持ちを伝える経験を重ねます。</p></article>
+          <article class="program-card" style="--c:#f3a44c"><div class="program-title"><span class="program-icon">👫</span><h3>お友だちとの関わり</h3></div><p>順番や貸し借りなど、人と関わる楽しさを遊びの中で育みます。</p></article>
+          <article class="program-card" style="--c:#f1c641"><div class="program-title"><span class="program-icon">🤸</span><h3>身体を動かす活動</h3></div><p>楽しく身体を動かし、身体の使い方やバランス感覚を育てます。</p></article>
+          <article class="program-card" style="--c:#75c963"><div class="program-title"><span class="program-icon">👕</span><h3>身の回りのこと</h3></div><p>着替えや食事、片付けを一人ひとりのペースで練習します。</p></article>
+          <article class="program-card" style="--c:#51bce7"><div class="program-title"><span class="program-icon">🌤️</span><h3>気持ちと切り替え</h3></div><p>気持ちに気づき、安心して落ち着く方法を一緒に見つけます。</p></article>
+          <article class="program-card" style="--c:#8d70d6"><div class="program-title"><span class="program-icon">🧠</span><h3>見る・聞く・考える力</h3></div><p>工作やパズルを通して、集中し考えることの楽しさを育みます。</p></article>
+        </div><div class="center-action"><a class="btn btn-secondary" href="#visit">支援について相談する <span class="arrow">›</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="day"><div class="container day-layout">
+      <figure class="day-photo"><img src="assets/individual-support.jpg" alt="木製パズルに取り組む子どもを見守る支援スタッフ" loading="lazy"><span class="mini">小さな「できた」を、ていねいに</span></figure>
+      <div><p class="eyebrow">A DAY AT NIJIIRO</p><h2>どんなふうに<br>過ごすの？</h2><p class="lead" style="margin-bottom:30px">その日の体調や気持ちにも配慮しながら、安心して過ごせる流れをつくります。</p>
+        <div class="timeline">
+          <div class="time-row"><span class="time">09:30</span><span class="rail"><i class="dot"></i></span><div class="time-event"><strong>来所・ごあいさつ</strong><span>好きな遊びから、ゆっくりスタート。</span></div></div>
+          <div class="time-row"><span class="time">10:00</span><span class="rail"><i class="dot"></i></span><div class="time-event"><strong>はじまりの会</strong><span>今日の予定を一緒に確かめます。</span></div></div>
+          <div class="time-row"><span class="time">10:15</span><span class="rail"><i class="dot"></i></span><div class="time-event"><strong>個別・小集団活動</strong><span>その子に合った遊びや活動を行います。</span></div></div>
+          <div class="time-row"><span class="time">11:30</span><span class="rail"><i class="dot"></i></span><div class="time-event"><strong>昼食・身の回りの練習</strong><span>「自分でできた」を大切にします。</span></div></div>
+          <div class="time-row"><span class="time">13:00</span><span class="rail"><i class="dot"></i></span><div class="time-event"><strong>帰りの会・ご報告</strong><span>今日の様子をご家族へお伝えします。</span></div></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section staff" id="staff"><div class="container"><div class="section-head"><p class="eyebrow">OUR TEAM</p><h2>お子さまとご家族に<br>寄り添うスタッフ</h2><p class="lead">それぞれの専門性を生かし、チームでお子さまの成長を支えます。</p></div>
+      <div class="staff-feature"><figure class="staff-team-photo"><img src="assets/staff-team.jpg" alt="にじいろステップの支援スタッフ3名" loading="lazy"></figure><div class="staff-message"><p class="eyebrow">MESSAGE</p><h3>「できた」の大きさは、<br>一人ひとり違っていい。</h3><p>私たちは、目に見える成果を急ぐのではなく、お子さまが安心して試せることを大切にしています。ご家族の迷いや不安にも耳を傾け、一緒に歩むチームでありたいと考えています。</p><div class="staff-licenses"><span>保育士</span><span>言語聴覚士</span><span>作業療法士</span></div></div></div>
+      <div class="staff-grid">
+        <article class="staff-card"><div class="staff-info"><span class="staff-role">保育士</span><h3>遊びと生活を支える</h3><p>興味や得意なことを見つけ、安心できる関係の中で「やってみたい」を育みます。</p></div></article>
+        <article class="staff-card"><div class="staff-info"><span class="staff-role">言語聴覚士</span><h3>伝わる喜びを支える</h3><p>ことばだけに限らず、お子さまに合った方法で気持ちを伝える経験を重ねます。</p></div></article>
+        <article class="staff-card"><div class="staff-info"><span class="staff-role">作業療法士</span><h3>できる工夫を考える</h3><p>身体や感覚の特徴を捉え、遊びや日常動作に取り組みやすい方法を一緒に探します。</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="guide"><div class="container"><div class="section-head"><p class="eyebrow">HOW TO USE</p><h2>ご相談からご利用まで</h2><p class="lead">分からない手続きも、一つずつ丁寧にご案内します。</p></div>
+      <div class="flow-grid">
+        <div class="flow-item"><div class="flow-icon">📅</div><h3>見学予約</h3><p>Webまたはお電話からお申し込みください。</p></div>
+        <div class="flow-item"><div class="flow-icon">🏠</div><h3>見学・相談</h3><p>施設を見ながら、気がかりを伺います。</p></div>
+        <div class="flow-item"><div class="flow-icon">📝</div><h3>利用手続き</h3><p>必要な手続きを分かりやすくご案内します。</p></div>
+        <div class="flow-item"><div class="flow-icon">🌱</div><h3>支援計画</h3><p>ご家族と一緒に目標を考えます。</p></div>
+        <div class="flow-item"><div class="flow-icon">🌈</div><h3>利用開始</h3><p>無理のないペースで始めます。</p></div>
+      </div><p class="flow-note">受給者証をお持ちでない方にも、必要な手続きや相談先をご案内します。</p>
+    </div></section>
+
+    <section class="section voices"><div class="container"><div class="section-head"><p class="eyebrow">FAMILY VOICES</p><h2>ご家族から届いた声</h2><p class="lead">にじいろステップで見つけた、小さな変化と安心。</p></div>
+      <div class="voice-grid">
+        <article class="voice-card" style="--voice:#f06d9a"><div class="voice-meta"><div class="voice-avatar">🌷</div><div><b>4歳のお子さまの保護者</b><span>利用開始から6か月</span></div></div><blockquote>初めての相談はとても緊張しましたが、うまく話せない気持ちまでゆっくり聞いてもらえました。今では子どもの<strong>「やってみたい」が増えた</strong>ことを、一緒に喜んでいます。</blockquote></article>
+        <article class="voice-card" style="--voice:#65bee2"><div class="voice-meta"><div class="voice-avatar">☁️</div><div><b>5歳のお子さまの保護者</b><span>利用開始から1年</span></div></div><blockquote>その日の様子を具体的に伝えてくれるので、家でも同じ関わり方を試せました。できないことばかり見ていた私も、<strong>小さな成長に気づける</strong>ようになりました。</blockquote></article>
+        <article class="voice-card" style="--voice:#7bc968"><div class="voice-meta"><div class="voice-avatar">🌱</div><div><b>3歳のお子さまの保護者</b><span>見学・相談を経て利用</span></div></div><blockquote>見学中に泣いてしまっても急かされず、安心できる場所で待ってくださいました。無理に利用を勧められず、<strong>家族で納得して決められた</strong>ことがうれしかったです。</blockquote></article>
+      </div><p class="voice-note">※ 架空の事業所における掲載イメージです。実際の公開時は、ご本人の同意を得た内容のみ掲載します。</p>
+    </div></section>
+
+    <section class="section visit" id="visit"><div class="container visit-layout">
+      <div><p class="eyebrow" style="color:#fff">VISIT US</p><h2>最初の一歩は、<br>見学から。</h2><p>施設や活動をご覧いただきながら、気になっていることをゆっくりお話しいただけます。まだ利用を決めていない方も、お気軽にお越しください。</p><div class="visit-points"><span class="visit-point">見学無料</span><span class="visit-point">約45〜60分</span><span class="visit-point">保護者のみでも可</span><span class="visit-point">無理な勧誘なし</span></div><div class="visit-actions"><a class="btn btn-primary" href="#">見学希望日を選ぶ <span class="arrow">›</span></a><a class="btn line-btn" href="#contact">LINEで相談する</a></div><p class="visit-contact-note">予約フォームは約1分。相談内容がまとまっていなくても大丈夫です。</p></div>
+      <div class="visit-side"><figure class="visit-photo"><img src="assets/consultation.jpg" alt="保護者の話を丁寧に聞く支援スタッフ" loading="lazy"></figure><div class="visit-card"><h3>見学当日の流れ</h3><div class="visit-step"><b>1</b>スタッフがお出迎え</div><div class="visit-step"><b>2</b>施設・活動の見学</div><div class="visit-step"><b>3</b>支援内容のご説明</div><div class="visit-step"><b>4</b>気がかりやご希望のご相談</div><div class="visit-step"><b>5</b>今後の選択肢をご案内</div></div></div>
+    </div></section>
+
+    <section class="section faq" id="faq"><div class="container"><div class="section-head"><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div><div class="faq-list">
+      <details open><summary>診断がなくても相談できますか？</summary><p>はい。診断の有無にかかわらずご相談いただけます。対象になるか分からない場合もお気軽にお問い合わせください。</p></details>
+      <details><summary>見学だけでも大丈夫ですか？</summary><p>はい。見学後、すぐに利用を決める必要はありません。ご家族に合う場所かどうか、ゆっくりお確かめください。</p></details>
+      <details><summary>子どもを連れて行ってもよいですか？</summary><p>はい。お子さまと一緒でも、保護者の方だけでも見学いただけます。</p></details>
+      <details><summary>受給者証を持っていません。</summary><p>必要な手続きや地域の相談窓口について、スタッフが分かりやすくご案内します。</p></details>
+    </div></div></section>
+
+    <section class="section access"><div class="container"><div class="section-head"><p class="eyebrow">ACCESS</p><h2>アクセス・事業所案内</h2></div><div class="access-layout">
+      <div class="map" role="img" aria-label="地図プレースホルダー"><span class="pin"></span></div>
+      <div class="access-info"><h3>児童発達支援事業所<br>にじいろステップ</h3><dl><div class="info-row"><dt>所在地</dt><dd>〒000-0000<br>群馬県○○市○○町123-4</dd></div><div class="info-row"><dt>電話</dt><dd>0123-0000-000</dd></div><div class="info-row"><dt>受付時間</dt><dd>平日 9:00〜15:00</dd></div><div class="info-row"><dt>対象</dt><dd>2〜6歳の未就学児</dd></div><div class="info-row"><dt>アクセス</dt><dd>○○駅から徒歩8分／駐車場あり</dd></div></dl></div>
+    </div></div></section>
+
+    <section class="final-cta" id="contact"><div class="container"><p class="eyebrow">TAKE THE FIRST STEP</p><h2>その気がかりを、<br>一人で抱えなくても大丈夫です。</h2><p>相談内容がまとまっていなくても大丈夫。今の気持ちに合う方法をお選びください。</p><div class="contact-choices">
+      <div class="contact-choice"><div class="contact-icon">▣</div><b>Webで見学予約</b><span>希望日時をいつでも送信</span><a href="#">予約フォームへ ›</a></div>
+      <div class="contact-choice"><div class="contact-icon">LINE</div><b>LINEで相談</b><span>短い文章から気軽に相談</span><a href="#">LINEを開く ›</a></div>
+      <div class="contact-choice"><div class="contact-icon">☎</div><b>電話で相談</b><span>平日 9:00〜15:00</span><a href="tel:01230000000">0123-0000-000</a></div>
+    </div><div class="final-tags">見学無料　／　保護者のみでも可　／　利用を決めていなくても可</div></div></section>
+  </main>
+
+  <footer><div class="container"><div class="footer-top"><div><div class="logo footer-logo"><span class="logo-mark"><i></i><i></i><i></i></span><span class="logo-copy"><small>児童発達支援事業所</small><strong>にじいろステップ</strong></span></div><p class="footer-text">小さな「できた」を、ご家族と一緒に見つける場所。</p></div><div class="footer-links"><a href="#about">私たちについて</a><a href="#programs">支援内容</a><a href="#day">一日の流れ</a><a href="#staff">スタッフ</a><a href="#guide">ご利用案内</a><a href="#faq">よくある質問</a><a href="#visit">見学・相談予約</a><a href="#">事業所概要</a><a href="#">プライバシーポリシー</a></div></div><div class="copyright">© NIJIIRO STEP. All Rights Reserved.</div></div></footer>
+
+  <div class="mobile-fixed"><a href="tel:01230000000">☎ 電話で相談</a><a href="#visit">見学を予約する</a></div>
+  <script>
+    const menuButton=document.querySelector('.menu');
+    const mobileMenu=document.querySelector('#mobile-menu');
+    menuButton.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'CLOSE ×':'MENU ☰'});
+    mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileMenu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='MENU ☰'}));
+  </script>
+</body>
+</html>
